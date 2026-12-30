@@ -1,0 +1,11 @@
+product_key,sku,product_name,product_category,monthly_demand_units,demand_basis_days,unit_purchase_cost_usd,selling_price_usd,units_per_teu,baseline_lead_time_days,safety_stock_days,currency_code,source_key,data_classification
+1,NSH-001,Ceramic Mug Set,Tableware,2400,30,2.4,9.5,9000,32,10,USD,14,simulated_company_input
+2,NSH-002,Glass Food Container Set,Kitchen Storage,1200,30,6.8,22.0,1800,35,14,USD,14,simulated_company_input
+3,NSH-003,Stainless Steel Cutlery Set,Tableware,900,30,8.5,29.0,3000,34,12,USD,14,simulated_company_input
+4,NSH-004,Cotton Duvet Cover,Bedding,1000,30,11.5,39.0,2200,36,15,USD,14,simulated_company_input
+5,NSH-005,LED Desk Lamp,Lighting,700,30,9.8,34.0,1600,38,14,USD,14,simulated_company_input
+6,NSH-006,Bamboo Laundry Basket,Home Storage,500,30,12.0,42.0,700,37,18,USD,14,simulated_company_input
+7,NSH-007,Non-stick Frying Pan,Cookware,800,30,10.5,36.0,1200,35,12,USD,14,simulated_company_input
+8,NSH-008,Microfiber Towel Set,Bathroom Textiles,1500,30,5.2,19.0,3200,33,10,USD,14,simulated_company_input
+9,NSH-009,Vacuum Storage Bag Set,Home Storage,1800,30,3.1,13.0,6000,31,8,USD,14,simulated_company_input
+10,NSH-010,Decorative Wall Mirror,Home Décor,450,30,15.0,55.0,500,40,20,USD,14,simulated_company_input

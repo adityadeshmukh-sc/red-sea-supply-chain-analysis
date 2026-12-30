@@ -1,0 +1,5 @@
+scenario_key,delay_evidence_key,freight_rate_year,freight_rate_usd_per_teu,added_delay_days,monthly_extra_freight_usd,additional_working_capital_usd,revenue_at_risk_usd,revenue_exposure_removed_usd,capital_avoided_vs_full_usd,capital_reduction_vs_full_fraction,is_recommended,currency_code,model_source_key,data_classification
+1,,2023,843.843137254901,0,0.0,0.0,0.0,,,,False,USD,14,simulated_company_model_output
+2,1,2024,3084.538461538461,12,11595.780177787901,0.0,6540.0,0.0,29784.0,1.0,False,USD,14,simulated_company_model_output
+3,1,2024,3084.538461538461,12,11595.780177787901,1648.0,0.0,6540.0,28136.0,0.94466827827,True,USD,14,simulated_company_model_output
+4,1,2024,3084.538461538461,12,11595.780177787901,29784.0,0.0,6540.0,0.0,0.0,False,USD,14,simulated_company_model_output

@@ -1,0 +1,5 @@
+scenario_key,scenario_id,scenario_name,operational_response,is_disruption_scenario,buffer_policy,scenario_order
+1,BASELINE,Baseline,Normal Suez route and existing inventory,False,none,0
+2,UNMITIGATED_DISRUPTION,Unmitigated Disruption,Cape rerouting with no inventory response,True,none,1
+3,TARGETED_PROTECTION,Targeted Protection,Add buffer only for at-risk SKUs,True,targeted,2
+4,FULL_CONTINUITY_PLAN,Full Continuity Plan,Fund complete 12-day additional inventory,True,full,3
