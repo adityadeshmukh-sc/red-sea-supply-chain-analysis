@@ -1,0 +1,47 @@
+EVALUATE
+VAR Checks = {
+    ("Suez 2023", ROUND([Suez 2023], 0), 26434),
+    ("Suez 2024", ROUND([Suez 2024], 0), 13213),
+    ("Suez 2025", ROUND([Suez 2025], 0), 12758),
+    ("Suez decline 2023-2024 %", ROUND([Suez Decline 2023-2024] * 100, 1), 50.0),
+    ("Suez decline 2024-2025 %", ROUND([Suez Decline 2024-2025] * 100, 1), 3.4),
+    ("Freight 2023 USD/TEU", ROUND([Freight 2023], 2), 843.84),
+    ("Freight 2024 USD/TEU", ROUND([Freight 2024], 2), 3084.54),
+    ("Freight uplift %", ROUND([Freight Rate Uplift %] * 100, 1), 265.5),
+    ("Delay days", [Selected Delay Days], 12),
+    ("Full inventory units", ROUND([Additional Inventory Units], 0), 4500),
+    ("Full working capital USD", ROUND([Additional Working Capital], 2), 29784),
+    ("At-risk SKUs", [At-Risk SKU Count], 3),
+    ("Exposed units", ROUND([Exposed Units], 0), 500),
+    ("Revenue at risk USD", ROUND([Revenue at Risk], 2), 6540),
+    ("Targeted buffer USD", ROUND([Targeted Buffer Cost], 2), 1648),
+    ("Capital avoided USD", ROUND([Capital Avoided], 2), 28136),
+    ("Capital reduction %", ROUND([Capital Reduction %] * 100, 1), 94.5),
+    ("Monthly extra freight USD", ROUND([Monthly Extra Freight Cost], 2), 11595.78),
+    ("Annualized extra freight USD", ROUND([Annualized Extra Freight Cost], 2), 139149.36)
+}
+VAR NumericResults =
+    SELECTCOLUMNS(
+        Checks,
+        "Check", [Value1],
+        "Actual", FORMAT([Value2], "0.##"),
+        "Expected", FORMAT([Value3], "0.##"),
+        "Result",
+            IF(
+                NOT ISBLANK([Value2])
+                    && ABS([Value2] - [Value3]) <= 0.00000001,
+                "PASS", "FAIL"
+            )
+    )
+RETURN
+    UNION(
+        NumericResults,
+        ROW(
+            "Check", "Recommendation",
+            "Actual", [Recommended Scenario],
+            "Expected", "Targeted Protection",
+            "Result",
+                IF([Recommended Scenario] = "Targeted Protection", "PASS", "FAIL")
+        )
+    )
+ORDER BY [Result], [Check]

@@ -1,0 +1,72 @@
+DEFINE
+MEASURE '_Measures'[Total Vessel Transits] = SUM('fact_suez_traffic_monthly'[vessel_transits])
+
+MEASURE '_Measures'[Previous-Year Vessel Transits] = VAR CurrentYear = SELECTEDVALUE('dim_date'[year_no])
+VAR PriorDates = SELECTCOLUMNS(VALUES('dim_date'[date_value]), "PriorDate", EDATE('dim_date'[date_value], -12))
+RETURN IF(NOT ISBLANK(CurrentYear), CALCULATE([Total Vessel Transits], REMOVEFILTERS('dim_date'), TREATAS(PriorDates, 'dim_date'[date_value])))
+
+MEASURE '_Measures'[Vessel YoY Change %] = IF(NOT ISBLANK([Total Vessel Transits]) && NOT ISBLANK([Previous-Year Vessel Transits]), DIVIDE([Total Vessel Transits] - [Previous-Year Vessel Transits], [Previous-Year Vessel Transits]))
+
+MEASURE '_Measures'[Average Freight Rate] = AVERAGE('fact_freight_rates_weekly'[europe_rate_usd_per_teu])
+
+MEASURE '_Measures'[Freight Observation Count] = COUNTROWS('fact_freight_rates_weekly')
+
+MEASURE '_Measures'[Suez 2023] = CALCULATE([Total Vessel Transits], REMOVEFILTERS('dim_date'), REMOVEFILTERS('dim_source'), 'dim_date'[year_no] = 2023)
+
+MEASURE '_Measures'[Suez 2024] = CALCULATE([Total Vessel Transits], REMOVEFILTERS('dim_date'), REMOVEFILTERS('dim_source'), 'dim_date'[year_no] = 2024)
+
+MEASURE '_Measures'[Suez 2025] = CALCULATE([Total Vessel Transits], REMOVEFILTERS('dim_date'), REMOVEFILTERS('dim_source'), 'dim_date'[year_no] = 2025)
+
+MEASURE '_Measures'[Freight 2023] = CALCULATE([Average Freight Rate], REMOVEFILTERS('dim_date'), REMOVEFILTERS('dim_source'), 'dim_date'[year_no] = 2023)
+
+MEASURE '_Measures'[Freight 2024] = CALCULATE([Average Freight Rate], REMOVEFILTERS('dim_date'), REMOVEFILTERS('dim_source'), 'dim_date'[year_no] = 2024)
+
+MEASURE '_Measures'[Suez Decline 2023-2024] = IF(NOT ISBLANK([Suez 2023]) && NOT ISBLANK([Suez 2024]), DIVIDE([Suez 2023] - [Suez 2024], [Suez 2023]))
+
+MEASURE '_Measures'[Suez Decline 2024-2025] = IF(NOT ISBLANK([Suez 2024]) && NOT ISBLANK([Suez 2025]), DIVIDE([Suez 2024] - [Suez 2025], [Suez 2024]))
+
+MEASURE '_Measures'[Freight Rate Uplift %] = IF(NOT ISBLANK([Freight 2023]) && NOT ISBLANK([Freight 2024]), DIVIDE([Freight 2024] - [Freight 2023], [Freight 2023]))
+
+MEASURE '_Measures'[Selected Delay Days] = CALCULATE(MAX('fact_transit_delay_evidence'[selected_delay_days]), REMOVEFILTERS('fact_transit_delay_evidence'), 'fact_transit_delay_evidence'[is_selected_for_model] = TRUE())
+
+MEASURE '_Measures'[Additional Inventory Units] = SUM('fact_sku_impact'[full_protection_additional_inventory_units])
+
+MEASURE '_Measures'[Additional Working Capital] = SUM('fact_sku_impact'[full_protection_working_capital_usd])
+
+MEASURE '_Measures'[Exposed Units] = SUM('fact_sku_impact'[exposed_units])
+
+MEASURE '_Measures'[Revenue at Risk] = SUM('fact_sku_impact'[unmitigated_revenue_at_risk_usd])
+
+MEASURE '_Measures'[Monthly Extra Freight Cost] = SUM('fact_sku_impact'[monthly_extra_freight_usd])
+
+MEASURE '_Measures'[Targeted Buffer Cost] = SUM('fact_sku_impact'[targeted_buffer_cost_usd])
+
+MEASURE '_Measures'[At-Risk SKU Count] = IF(COUNTROWS('fact_sku_impact') > 0, COALESCE(CALCULATE(DISTINCTCOUNT('fact_sku_impact'[product_key]), KEEPFILTERS('fact_sku_impact'[is_at_risk] = TRUE())), 0))
+
+MEASURE '_Measures'[Annualized Extra Freight Cost] = [Monthly Extra Freight Cost] * 12
+
+MEASURE '_Measures'[Monthly Baseline Freight Cost] = SUMX('fact_sku_impact', RELATED('dim_product'[monthly_demand_units]) * 'fact_sku_impact'[baseline_freight_usd_per_unit])
+
+MEASURE '_Measures'[Monthly Disrupted Freight Cost] = SUMX('fact_sku_impact', RELATED('dim_product'[monthly_demand_units]) * 'fact_sku_impact'[disrupted_freight_usd_per_unit])
+
+MEASURE '_Measures'[Capital Avoided] = IF(NOT ISBLANK([Additional Working Capital]), [Additional Working Capital] - [Targeted Buffer Cost])
+
+MEASURE '_Measures'[Capital Reduction %] = DIVIDE([Capital Avoided], [Additional Working Capital])
+
+MEASURE '_Measures'[Revenue at Risk - Exposed SKUs] = IF([Revenue at Risk] > 0, [Revenue at Risk])
+
+MEASURE '_Measures'[Scenario Working Capital] = IF(HASONEVALUE('dim_scenario'[scenario_key]), SUM('fact_scenario_results'[additional_working_capital_usd]))
+
+MEASURE '_Measures'[Scenario Revenue at Risk] = IF(HASONEVALUE('dim_scenario'[scenario_key]), SUM('fact_scenario_results'[revenue_at_risk_usd]))
+
+MEASURE '_Measures'[Scenario Monthly Extra Freight] = IF(HASONEVALUE('dim_scenario'[scenario_key]), SUM('fact_scenario_results'[monthly_extra_freight_usd]))
+
+MEASURE '_Measures'[Scenario Capital Avoided] = IF(HASONEVALUE('dim_scenario'[scenario_key]), SUM('fact_scenario_results'[capital_avoided_vs_full_usd]))
+
+MEASURE '_Measures'[Scenario Capital Reduction %] = IF(HASONEVALUE('dim_scenario'[scenario_key]), SUM('fact_scenario_results'[capital_reduction_vs_full_fraction]))
+
+MEASURE '_Measures'[Recommended Scenario] = VAR RecommendedKey = CALCULATE(MAX('fact_scenario_results'[scenario_key]), REMOVEFILTERS('fact_scenario_results'), 'fact_scenario_results'[is_recommended] = TRUE())
+RETURN LOOKUPVALUE('dim_scenario'[scenario_name], 'dim_scenario'[scenario_key], RecommendedKey)
+
+MEASURE '_Measures'[Freight Coverage Note] = IF(ISBLANK([Freight Observation Count]), "No freight observations in the selected period", "Supplied freight observations: " & FORMAT([Freight Observation Count], "#,0"))
+EVALUATE ROW("Plan", [Recommended Scenario])

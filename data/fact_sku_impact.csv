@@ -1,0 +1,11 @@
+product_key,delay_evidence_key,baseline_freight_year,disrupted_freight_year,selected_delay_days,daily_demand_units,full_protection_additional_inventory_units,full_protection_working_capital_usd,delay_gap_days,exposed_units,unmitigated_revenue_at_risk_usd,is_at_risk,baseline_freight_usd_per_unit,disrupted_freight_usd_per_unit,monthly_extra_freight_usd,targeted_buffer_units,targeted_buffer_cost_usd,currency_code,model_source_key,data_classification
+1,1,2023,2024,12,80.0,960.0,2304.0,2,160.0,1520.0,True,0.0937603485838779,0.3427264957264957,597.518753142283,160.0,384.0,USD,14,simulated_company_model_output
+2,1,2023,2024,12,40.0,480.0,3264.0,0,0.0,0.0,False,0.4688017429193894,1.7136324786324784,1493.796882855707,0.0,0.0,USD,14,simulated_company_model_output
+3,1,2023,2024,12,30.0,360.0,3060.0,0,0.0,0.0,False,0.2812810457516337,1.028179487179487,672.208597285068,0.0,0.0,USD,14,simulated_company_model_output
+4,1,2023,2024,12,33.333333333333,400.0,4600.0,0,0.0,0.0,False,0.3835650623885914,1.4020629370629367,1018.497874674345,0.0,0.0,USD,14,simulated_company_model_output
+5,1,2023,2024,12,23.333333333333,280.0,2744.0,0,0.0,0.0,False,0.5274019607843131,1.927836538461538,980.304204374058,0.0,0.0,USD,14,simulated_company_model_output
+6,1,2023,2024,12,16.666666666667,200.0,2400.0,0,0.0,0.0,False,1.20549019607843,4.406483516483516,1600.496660202543,0.0,0.0,USD,14,simulated_company_model_output
+7,1,2023,2024,12,26.666666666667,320.0,3360.0,0,0.0,0.0,False,0.7032026143790842,2.5704487179487177,1493.796882855707,0.0,0.0,USD,14,simulated_company_model_output
+8,1,2023,2024,12,50.0,600.0,3120.0,2,100.0,1900.0,True,0.2637009803921566,0.9639182692307692,1050.325933257919,100.0,520.0,USD,14,simulated_company_model_output
+9,1,2023,2024,12,60.0,720.0,2232.0,4,240.0,3120.0,True,0.1406405228758168,0.5140897435897435,672.208597285068,240.0,744.0,USD,14,simulated_company_model_output
+10,1,2023,2024,12,15.0,180.0,2700.0,0,0.0,0.0,False,1.687686274509802,6.169076923076922,2016.625791855204,0.0,0.0,USD,14,simulated_company_model_output
