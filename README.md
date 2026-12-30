@@ -8,7 +8,7 @@ A fictional UK homeware importer buys ten products from China. If a voyage takes
 
 [Interactive dashboard · select Download raw file](index.html) · [Power BI report](powerbi/RedSeaSupplyChain.pbix) · [Data and sources](data/dim_source.csv) · [Reproduction guide](powerbi/README.md)
 
-Open the downloaded HTML in a browser. Change the delay, compare freight assumptions or export a product list. The dashboard runs offline. The image below shows the 12-day case.
+Open the downloaded HTML in a browser. Select **2023 baseline** for zero extra days at the 2023 rate or **2024 disruption** for an assumed 12 extra days at the 2024 rate. The years identify observed rates. Delay settings are model assumptions. Editing either input switches to **Custom**. Reset returns to the 2024 case. The dashboard runs offline. The image below shows the 12-day case.
 
 ![Dashboard showing the four responses, inventory capital and exposed products](docs/dashboard.png)
 
